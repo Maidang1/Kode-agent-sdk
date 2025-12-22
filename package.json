@@ -19,6 +19,7 @@
     "example:approval": "ts-node examples/02-approval-control.ts",
     "example:room": "ts-node examples/03-room-collab.ts",
     "example:scheduler": "ts-node examples/04-scheduler-watch.ts",
+    "example:claude-skills": "ts-node examples/05-claude-skills.ts",
     "example:nextjs": "ts-node examples/nextjs-api-route.ts"
   },
   "keywords": [

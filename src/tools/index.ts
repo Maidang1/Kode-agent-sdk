@@ -10,6 +10,14 @@ export type { SimpleToolDef, ToolAttributes, ParamDef } from './define';
 export { getMCPTools, disconnectMCP, disconnectAllMCP } from './mcp';
 export type { MCPConfig, MCPTransportType } from './mcp';
 
+// Claude Skills 集成
+export { getClaudeSkills, loadClaudeSkill } from './claude-skills';
+export type { ClaudeSkillConfig, ClaudeSkillMetadata } from './claude-skills';
+
+// Claude API Skills 集成
+export { getClaudeAPISkills, createClaudeSkillTool } from './claude-api-skills';
+export type { ClaudeAPISkillsConfig, ClaudeAPISkill } from './claude-api-skills';
+
 // 工具注册表
 export { ToolRegistry, globalToolRegistry } from './registry';
 export type { ToolInstance, ToolDescriptor, ToolFactory, ToolSource } from './registry';

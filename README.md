@@ -38,6 +38,7 @@ npm run example:agent-inbox
 | `npm run example:approval` | 工具审批工作流 | Control 回调、Hook 策略、自动拒绝/放行 |
 | `npm run example:room` | 多 Agent 协作 | AgentPool、Room 消息、Safe Fork、Lineage |
 | `npm run example:scheduler` | 长时运行 & 提醒 | Scheduler 步数触发、系统提醒、FilePool 监控 |
+| `npm run example:claude-skills` | Claude Skills 集成 | 本地技能加载、技能执行、prompt 注入 |
 | `npm run example:nextjs` | API + SSE | Resume-or-create、Progress 流推送（无需安装 Next） |
 
 每个示例都位于 `examples/` 下，对应 README 中的学习路径，展示事件驱动、审批、安全、调度、协作等核心能力的组合方式。

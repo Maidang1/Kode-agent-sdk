@@ -159,6 +159,8 @@ export { extractTools, SimpleToolDef } from './tools/define';
 export { ToolDefinition } from './tools/tool';
 
 export { getMCPTools, disconnectMCP, disconnectAllMCP, MCPConfig, MCPTransportType } from './tools/mcp';
+export { getClaudeSkills, loadClaudeSkill, ClaudeSkillConfig, ClaudeSkillMetadata } from './tools/claude-skills';
+export { getClaudeAPISkills, createClaudeSkillTool, ClaudeAPISkillsConfig, ClaudeAPISkill } from './tools/claude-api-skills';
 export { ToolKit, toolMethod } from './tools/toolkit';
 export {
   inferFromExample,
