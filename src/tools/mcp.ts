@@ -90,6 +90,7 @@ class MCPClientManager {
       },
       {
         capabilities: {
+          // @ts-ignore - MCP SDK 类型定义问题
           tools: {},
         },
       }

@@ -861,7 +861,7 @@ export class Agent {
         }
       }
 
-      await this.hooks.runPreModel(this.messages);
+      await this.hooks.runPreModel({ messages: this.messages });
 
       this.setBreakpoint('STREAMING_MODEL');
       const stream = this.model.stream(this.messages, {

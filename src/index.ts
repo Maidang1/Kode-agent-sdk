@@ -12,8 +12,8 @@ export { AgentPool } from './core/pool';
 export { Room } from './core/room';
 export { Scheduler, AgentSchedulerHandle } from './core/scheduler';
 export { EventBus } from './core/events';
-export { HookManager, Hooks } from './core/hooks';
-export { ContextManager } from './core/context-manager';
+export { HookManager, Hooks, PreModelRequest, MessagesSnapshot, createToolFilter, createResultTransformer, createLoggingHooks, combineHooks } from './core/hooks';
+export { ContextManager, ContextManagerOptions, ImportanceWeights } from './core/context-manager';
 export { FilePool } from './core/file-pool';
 export {
   AgentTemplateRegistry,
@@ -28,7 +28,10 @@ export { BreakpointManager } from './core/agent/breakpoint-manager';
 export { PermissionManager } from './core/agent/permission-manager';
 export { MessageQueue } from './core/agent/message-queue';
 export { TodoManager } from './core/agent/todo-manager';
-export { ToolRunner } from './core/agent/tool-runner';
+export { ToolRunner, ToolRunnerConfig, TaskPriority } from './core/agent/tool-runner';
+export { StreamProcessor, StreamingContext, StreamingResult, extractFinalText } from './core/agent/streaming';
+export { PersistenceManager, PersistenceContext, AgentMetadata, normalizeToolRecord } from './core/agent/persistence';
+export { ManualInjector, ToolPrompt, getErrorRecommendations } from './core/agent/manual-injector';
 export {
   permissionModes,
   PermissionModeRegistry,
@@ -45,9 +48,62 @@ export {
 } from './core/checkpointer';
 export { FileCheckpointer, RedisCheckpointer } from './core/checkpointers';
 
+// Errors
+export {
+  Result,
+  ok,
+  err,
+  isOk,
+  isErr,
+  unwrap,
+  unwrapOr,
+  tryCatch,
+  tryCatchSync,
+  AgentError,
+  ToolError,
+  ToolErrorCode,
+  ModelError,
+  ModelErrorCode,
+  ResumeError,
+  ResumeErrorCode,
+  ValidationError,
+  ValidationErrorCode,
+  SystemError,
+  SystemErrorCode,
+  assert,
+  assertDefined,
+} from './core/errors/index';
+
+// Retry & Reliability
+export {
+  RetryConfig,
+  RetryResult,
+  withRetry,
+  tryWithRetry,
+  CircuitBreaker,
+  CircuitBreakerConfig,
+  CircuitState,
+  withTimeout,
+  batchWithRetry,
+} from './core/retry';
+
+// Data Structures
+export { RingBuffer, LRUCache } from './core/ring-buffer';
+
+// Metrics
+export {
+  Counter,
+  Gauge,
+  Histogram,
+  Timer,
+  MetricsRegistry,
+  AgentMetrics,
+  createAgentMetrics,
+  globalRegistry,
+} from './core/metrics';
+
 // Types
 export * from './core/types';
-export { ResumeError, ResumeErrorCode } from './core/errors';
 
 // Infrastructure
 export { Store, JSONStore } from './infra/store';
@@ -78,15 +134,30 @@ export { TodoRead } from './tools/todo_read';
 export { TodoWrite } from './tools/todo_write';
 export { builtin } from './tools/builtin';
 export { ToolInstance, ToolDescriptor, ToolRegistry, globalToolRegistry } from './tools/registry';
+
+// Unified Tool API (recommended)
 export {
-  defineTool,
-  defineTools,
-  extractTools,
+  createTool,
+  createTools,
+  createReadOnlyTool,
+  createTypedTool,
+  ToolOptions,
   ToolAttributes,
   ParamDef,
-  SimpleToolDef,
-} from './tools/define';
-export { tool, tools, ToolDefinition, EnhancedToolContext } from './tools/tool';
+  EnhancedToolContext,
+  Tool,
+  extractToolsFromClass,
+  // Deprecated aliases for backward compatibility
+  defineTool,
+  defineTools,
+  tool,
+  tools,
+} from './tools/unified';
+
+// Legacy Tool APIs (deprecated, use unified API instead)
+export { extractTools, SimpleToolDef } from './tools/define';
+export { ToolDefinition } from './tools/tool';
+
 export { getMCPTools, disconnectMCP, disconnectAllMCP, MCPConfig, MCPTransportType } from './tools/mcp';
 export { ToolKit, toolMethod } from './tools/toolkit';
 export {
